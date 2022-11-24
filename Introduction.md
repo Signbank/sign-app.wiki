@@ -12,8 +12,7 @@ It should also give some insight into the functionality of the application and i
 This document makes use of the [C4 models](https://c4model.com/) and other diagrams to show the full scope of the application.
 
 
-[Previous page](./Home.md)
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Back to home](./Home.md) 
+[Back to home](https://github.com/Signbank/sign-app/wiki/Home) 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Next page](./Requirements.md)
+[Next page](https://github.com/Signbank/sign-app/wiki/Requirements)

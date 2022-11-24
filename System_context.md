@@ -3,9 +3,8 @@
 ### System context diagram
 ![System context diagram](./Media/System_Context_Diagram.drawio.png)
 
-[Previous page](./Use_cases.md)
+[Previous page](https://github.com/Signbank/sign-app/wiki/Use_cases)
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Back to home](./Home.md) 
+[Back to home](https://github.com/Signbank/sign-app/wiki/Home) 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Next page](./Containers.md)
-
+[Next page](https://github.com/Signbank/sign-app/wiki/Containers)

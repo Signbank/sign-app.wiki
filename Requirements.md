@@ -87,8 +87,8 @@ What data is stored? Because if no data is stored of the user and all the sign a
 | P-2  | Installability ||
 | P-3  | Replaceability ||
 
-[Previous page](./Introduction.md)
+[Previous page](https://github.com/Signbank/sign-app/wiki/Introduction)
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Back to home](./Home.md) 
+[Back to home](https://github.com/Signbank/sign-app/wiki/Home) 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Next page](./Use_cases.md)
+[Next page](https://github.com/Signbank/sign-app/wiki/Use_cases)
