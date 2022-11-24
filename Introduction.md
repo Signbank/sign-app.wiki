@@ -13,6 +13,6 @@ This document makes use of the [C4 models](https://c4model.com/) and other diagr
 
 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Back to home](https://github.com/Signbank/sign-app/wiki/Home) 
+[Back to home](Home) 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Next page](https://github.com/Signbank/sign-app/wiki/Requirements)
+[Next page](Requirements)

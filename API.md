@@ -35,8 +35,8 @@ $ curl {base_url}/dictionary/gloss/api/?search=ac&dataset=5&results=2
 ]
 ```
 
-[Previous page](./Use_cases.md)
+[Previous page](Use_cases)
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Back to home](./Home.md) 
+[Back to home](Home) 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Next page](./API.md)
+[Next page](Home)

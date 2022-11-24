@@ -78,8 +78,8 @@ The user wants to translate a word from their language into their chosen sign la
 </tbody>
 </table>
 
-[Previous page](https://github.com/Signbank/sign-app/wiki/Requirements)
+[Previous page](Requirements)
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Back to home](https://github.com/Signbank/sign-app/wiki/Home) 
+[Back to home](Home) 
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
-[Next page](https://github.com/Signbank/sign-app/wiki/System_context)
+[Next page](System_context)
