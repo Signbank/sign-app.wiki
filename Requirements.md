@@ -22,70 +22,86 @@ In the diagram below show the main functional components of the application.
 
 | Code |         Type         | Description |
 |:----:| -------------------- | ----------- |
-| PE-1 | Time behaviour       | The application should load content in less then 3 seconds and should target under 1.3 seconds. [^1][^2] |
-| PE-2 | Resource utilization | Network request size should be less then 500KB [^2] |
-| PE-3 | Capacity             | Persistent storage and cache size? |
+| PE-1 | Time behaviour       | The system should load content in less than 3 seconds and should target under 1.3 seconds <sup id="a1">[1](#f1)</sup><sup id="a2">[2](#f2)</sup> |
+| PE-2 | Resource utilization | Network request should be less than 500 KB in size <sup id="a3">[2](#f2)</sup> |
+| PE-3 | Capacity             | The system should be designed with scalability in mind, allowing it to handle increases in capacity requirements, such as storage and network data, as needed |
 
-[^1]: Load times assumes the user has a 3G or better internet connection.
-[^2]: Numbers are based on [Google's](https://www.thinkwithgoogle.com/intl/en-154/marketing-strategies/app-and-mobile/how-stack-up-new-industry-benchmarks-for-mobile-page-speed/) best practices.
 
-#### Compatibility (Necessary?)
+#### Compatibility 
 
 | Code |         Type         | Description |
 |:----:| -------------------- | ----------- |
-| C-1  | Co-existance         | Does the application share resources? [IBM definition](https://www.ibm.com/docs/en/zos/2.1.0?topic=fallback-understanding-coexistence) |
-| C-2  | Interoperability     | Communication between the application and Signbank is done through API calls that use JSON format to send and receive data? |
+| C-1a | Co-existence         | The system should be compatible with other systems and technologies in the shared environment |
+| C-1b | Co-existence         | The system should follow established standards and protocols for communication and data exchange with other systems |
+| C-2  | Interoperability     | The system should provide mechanisms for exchanging data, such as APIs, to allow other systems to access and use its data |
 
 #### Usability
 
 | Code |         Type         | Description |
 |:----:| -------------------- | ----------- |
-| U-0  | Appropriateness recognizability  | Not applicable |
-| U-1  | Learnability              | The application should be easy to use and require minimal explanation to operate |
-| U-2  | Operability               | |
-| U-3  | User error protection     ||
-| U-4  | User interface aesthetics ||
-| U-5  | Accessibility             ||
+| U-1a | Learnability              | The system should have a low learning curve, allowing users to quickly become proficient with its use |
+| U-1b | Learnability              | The system should allow users to discover features and functions through intuitive navigation and exploration |
+| U-2  | Operability               | The system should have a clear and straightforward user interface that is easy to understand and use |
+| U-3a | User error protection     | The system should validate user inputs to ensure they are in the correct format and within the specified range |
+| U-3b | User error protection     | The system should provide clear and concise error messages that explain why an error has occurred and how to correct it |
+| U-4a | User interface aesthetics | The system should have a visually appealing design, using colors, typography, and imagery that are consistent with the brand and appealing to users |
+| U-4b | User interface aesthetics | The system should have a clean and uncluttered user interface that is easy to navigate and understand |
 
-#### Reliability (Is this a priority?)
-
-| Code |         Type         | Description |
-|:----:| -------------------- | ----------- |
-| R-1  | Maturity        ||
-| R-2  | Availability    ||
-| R-3  | Fault tolerance ||
-| R-4  | Recoverability  ||
+#### Reliability 
+The reliability of the system is not a priority.
+The reason for this is that Signbank does not prioritize reliability and may experience downtime, which may result in the system being unable to access information from Signbank.
+The ability to perform the intended use cases is sufficient, and any errors or system downtime would not have a significant impact.
+Therefore, it is accepted that the system has low availability and low fault tolerance.
 
 #### Security
 
-What data is stored? Because if no data is stored of the user and all the sign are publicly available then security becomes less of a concern.
+No user data is stored and the Signbank data is publicly available. Because of this security is not a big concern for this application.
+Data integrity just use Django.
 
 | Code |         Type         | Description |
 |:----:| -------------------- | ----------- |
-| S-1  | Confidentiality ||
-| S-2  | Integrity       ||
-| S-3  | Non-repudiation ||
-| S-4  | Accountability  ||
-| S-5  | Authenticity    ||
-
+| S-1a | Confidentiality | The system should use strong encryption for sensitive data transmission and storage |
+| S-1b | Confidentiality | The system should implement access controls to restrict access to sensitive information based on roles and permissions |
+<!-- | S-3  | Non-repudiation | The system should use digital signatures and secure authentication mechanisms to ensure the identity of parties involved in transactions | -->
+<!-- | S-4  | Accountability  | The system should have a clear and well-documented process for logging and auditing actions, to support evidence of participation | -->
+<!-- | S-5  | Authenticity    || -->
 
 #### Maintainability
 
 | Code |         Type         | Description |
 |:----:| -------------------- | ----------- |
-| M-1  | Modularity    | The application should be able to easily switch components like the database or front end |
-| M-2  | Reusability   | Not a concern? |
-| M-3  | Analysability | ? |
-| M-4  | Modifiability ||
-| M-5  | Testability   | The application should be easy to test on different levels. From specific components to the entire application |
+| M-1  | Modularity    | Components should be interchangeable, allowing different components to be substituted for each other, if needed |
+| M-2  | Reusability   | The system should be designed to be easily reusable, with clear interfaces and well-defined functionality |
+| M-3a | Analysability | The system should have clear and well-documented architecture, with a clear understanding of the relationships between components |
+| M-3b | Analysability | The system should have clear and well-documented testing and quality assurance processes, to support analysis of system performance and reliability |
+| M-4a | Modifiability | The system should be modular, with components that can be easily added, removed, or modified |
+| M-4b | Modifiability | The system should have clear and well-documented interfaces, to support integration and extension |
+| M-5a | Testability   | The system should be designed with testability in mind, with clear separation between components and well-defined functionality |
+| M-5b | Testability   | The system should have clear and well-documented testing processes and tools, to support efficient and effective testing |
 
 #### Portability
 
 | Code |         Type         | Description |
 |:----:| -------------------- | ----------- |
 | P-1  | Adaptability   ||
-| P-2  | Installability ||
-| P-3  | Replaceability ||
+    The system should be designed with modular architecture, to support the addition, modification, and removal of components and features.
+
+    The system should be scalable, to support the growth of usage and the addition of new features and functionality.
+
+    The system should be configurable, to allow users and administrators to change settings and options to meet their needs.
+
+    The system should support the integration with other systems and services, to support interoperability and collaboration.
+
+    The system should have a well-documented and clear development process, to support the rapid implementation of new features and changes.
+
+| P-2a | Installability | The system should be packaged in a way that supports easy and efficient installation and deployment |
+| P-2b | Installability | The system should have clear and well-documented installation instructions, to support users and administrators in the installation process |
+| P-3  | Replaceability | The system should be designed with modular architecture, to allow for the easy replacement of individual components and features |
+
+<!-- For some reason github wiki does not support footnotes so we fake it -->
+<b id="f1">1:</b> Load times assumes the user has a 3G or better internet connection. [↩](#a1)
+
+<b id="f2">2:</b> Numbers are based on [Google's](https://www.thinkwithgoogle.com/intl/en-154/marketing-strategies/app-and-mobile/how-stack-up-new-industry-benchmarks-for-mobile-page-speed/) best practices. [↩](#a2)[↩](#a3)
 
 [Previous page](Introduction)
 &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;
