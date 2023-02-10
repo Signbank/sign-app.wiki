@@ -1,0 +1,12 @@
+[data-md-color-scheme="ru_red"] {
+  --md-primary-fg-color:        #e3000b;
+  --md-primary-fg-color--light: #be311e;
+  --md-primary-fg-color--dark:  #730e04;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 210; 
+  --md-primary-fg-color:        #e3000b;
+  --md-primary-fg-color--light: #be311e;
+  --md-primary-fg-color--dark:  #730e04;
+}

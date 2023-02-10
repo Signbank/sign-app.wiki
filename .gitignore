@@ -1,0 +1,9 @@
+# Ignore log files
+*.log
+
+# Ignore python virtual environment
+venv/
+env/
+
+# Ignore MkDocs generated site folder 
+site/
