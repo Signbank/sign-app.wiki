@@ -1,21 +1,26 @@
-# API requests documentation
+# API endpoint documentation
+This API endpoint documentation is a comprehensive guide to all the possible requests that can be made to the Signbank and Sign app back-end using the RESTful design.
+The documentation outlines the data that each request expects, including query parameters and request bodies, as well as the data that each request will return and the structure in which this data is represented.
 
 ## Signbank
 
-This request is used to get all the signs from the Signbank which the user has searched for. It Looks for which translation in the given dataset starts with the search term that the user has specified. This endpoint returns the name of the signs that match the search options and also returns a thumbnail and video URL.
+### Sign info
+The purpose of this request is to retrieve all the signs from the Signbank that match the user's search.
+It scans the specified dataset for translations that start with the user-specified search term.
+The response of this endpoint includes the names of the matching signs, as well as their corresponding thumbnail and video URL.
 
 Request type: **GET**
 
 | Arguments    | Required | Type | Description       |
 | ------------ |:--------:|:----:| ----------------- |
-| Search  | :white_check_mark: | String  | The search term that will be used to filter all the signs in the Signbank. It will search for all the translations of a sign that start with the search term. For example if you search for *"a"* it will return all the signs where a translation starts with *"a"* like *"accept"*.|
-| Dataset | :white_check_mark: | Integer | The dataset that the users would like to use, like NGT or ASL. The dataset is represented as its ID in the Signbank database. So NGT becomes *"5"* when handeling this request.|
-| Results | :white_check_mark: | Integer | The results limits the amount of signs that are returned to the given value.|
+| Search  | :white_check_mark: | String  | The search term is used to filter the signs in the Signbank. It searches for all translations of a sign that start with the specified term. For example, searching for *"a"* will return all signs whose translations begin with *"a"*, such as *"accept"*.|
+| Dataset | :white_check_mark: | Integer | The parameter specifies the dataset the user would like to use, such as NGT or ASL. The dataset is identified by its ID in the Signbank database, so NGT would be represented as *"5"* when handling this request.|
+| Results | :white_check_mark: | Integer | The *"results"* parameter limits the number of signs that are returned to the specified value.|
 
 #### Request example
 
 ```
-$ curl {base_url}/dictionary/gloss/api/?search=ac&dataset=5&results=2
+$ curl {signbank_base_url}/dictionary/gloss/api/?search=ac&dataset=5&results=2
 ```
 
 #### Response example
@@ -35,18 +40,23 @@ $ curl {base_url}/dictionary/gloss/api/?search=ac&dataset=5&results=2
 ]
 ```
 
-This is the same endpoint as the one above but with a post a list of sign id's can be given to retrieve the same information of a whole set.
+### Sign info by ID list
+
+The same information as the endpoint above can be retrieved using a POST request.
+In this case, a list of sign IDs can be included in the request body to retrieve information for multiple signs at once.
 
 Request type: **POST**
 
 | Arguments    | Required | Type | Description       |
 | ------------ |:--------:|:----:| ----------------- |
-| Post body  | :white_check_mark: | List of integers  | Json list of integers that contains all the id's of the signs that you want the name and media info from | 
+| Post body  | :white_check_mark: | List of integers  | The JSON list should contain a list of integers which are the IDs of the signs for which you want to retrieve the corresponding name and media information. | 
 
 #### Request example
 
 ```
-$ curl {base_url}/dictionary/gloss/api/
+$ curl -X POST {signbank_base_url}/dictionary/gloss/api/ 
+   -H "Content-Type: application/json"
+   -d '[14, 736, 519]'
 ```
 
 #### Response example
@@ -64,4 +74,44 @@ $ curl {base_url}/dictionary/gloss/api/
     "image_url": "glossimage/NGT/AC/ACCEPTEREN-B-3277.png"
   }
 ]
+```
+## Sign app
+### Search by sign property
+
+This endpoint can be used to find a sign by selecting properties.
+It returns a list of properties from which one can be selected to filter the possible signs.
+The endpoint expects a list of integers which correspond to the indexes of the selected items.
+
+For example, at first, you would send an empty list, and the API would return a list of properties of the first type.
+To select a property, you would make the request again and set the index of that property in a list.
+So, if you pick the third property, the request body would become [2].
+If you then choose the first item, the request body would become [2, 0].
+This process can continue until there are no more property types to select.
+When no more items can be selected, the API will return an empty list.
+
+For a more in depth explanation of the underlying structure see the [documentation](index.md#graph) or the [research](https://github.com/TobiasCunnen/RuStage/blob/main/Onderzoek/Onderzoek.pdf).
+
+Request type: **POST**
+
+| Arguments    | Required | Type | Description       |
+| ------------ |:--------:|:----:| ----------------- |
+| Post body  | :white_check_mark: | List of integers  | The integers represent the index of the chosen property. | 
+
+#### Request example
+
+```
+$ curl -X POST {sign_app_base_url}/search
+   -H "Content-Type: application/json"
+   -d '[4, 19]'
+```
+
+#### Response example
+
+```
+{
+  "Locatie": 
+  [
+    "Neutrale ruimte", "Variabel"
+  ]
+}
 ```

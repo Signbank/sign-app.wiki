@@ -1,8 +1,9 @@
 site_name: Sign app wiki 
 
 nav:
-  - Documentation: index.md
-  - Installation guide: Installation_guide.md
+  - Home: index.md
+  - Documentation: documentation.md
+  - Installation guide: installation_guide.md
   - API documentation: api.md
 
 theme:
