@@ -252,40 +252,6 @@ The user wants to know the meaning of a sign.
 </tbody>
 </table>
 
-<!-- <table> -->
-<!-- <tbody> -->
-<!--   <tr> -->
-<!--     <td><b>Primary actor</b></td> -->
-<!--     <td colspan="2">User</td> -->
-<!--   </tr> -->
-<!--   <tr> -->
-<!--     <td><b>Brief Description</b></td> -->
-<!--     <td colspan="2"></td> -->
-<!--   </tr> -->
-<!-- <tr> -->
-<!--   <td><b>Pre conditions</b></td> -->
-<!--   <td colspan="2"></td> -->
-<!-- </tr> -->
-<!-- <tr> -->
-<!--   <td><b>Post conditions</b></td> -->
-<!--   <td colspan="2"></td> -->
-<!-- </tr> -->
-<!--   <tr> -->
-<!--     <td><b>Preconditions</b></td> -->
-<!--     <td colspan="2"></td> -->
-<!--   </tr> -->
-<!--   <tr> -->
-<!--     <td><b>Postconditions</b></td> -->
-<!--     <td colspan="2"></td> -->
-<!--   </tr> -->
-<!--   <tr> -->
-<!--     <td><b>Main Succes Scenario</b></td> -->
-<!--     <td><b>Actor Action</b></td> -->
-<!--     <td><b>System Responsibility</b></td> -->
-<!--   </tr> -->
-<!-- </tbody> -->
-<!-- </table> -->
-
 ## System context
 
 This page shows the most zoomed out view of the system.
@@ -310,7 +276,7 @@ These sketches provide an overview of the application's appearance, which compon
 This is the initial landing page that the user encounters upon opening the app.
 The user can start searching for a sign, learn some signs, manage their personal sign list, and access the app settings through a drawer from this page.
 
-<img src="Media/Home_page_sketch.png" alt="Home page sketch" width="500"/>
+![Home page sketch](Media/Home_page_sketch.png)
 
 0. A hamburger button that opens a drawer allowing the user to navigate to different settings pages.
 0. A component that initiates the learning feature.
@@ -321,7 +287,7 @@ The user can start searching for a sign, learn some signs, manage their personal
 This dialog component is shown when the user presses the FAB in the home page.
 From here the user can start the search by property use case or search by word via the input field.
 
-<img src="Media/Search_dialog_sketch.png" alt="Search dialog sketch" width="500"/>
+![Search dialog sketch](Media/Search_dialog_sketch.png)
 
 0. A button that navigates to the "Search by Property" page
 0. An input field where the user can enter a word to be translated to a sign
@@ -333,7 +299,7 @@ This page displays a list of items, which can include information about signs or
 The action taken when a user taps on an item can vary depending on the use case.
 For more detailed information about the exact flow, please refer to the [fully dressed use cases](#use-case-description).
 
-<img src="Media/List_page_sketch.png" alt="List page sketch" width="500"/>
+![List page sketch](Media/List_page_sketch.png)
 
 0. A back button that closes the page and returns the user to the home page.
 0. An item that displays an image or name of the item. Selecting this component will navigate the user to the video page or refresh this page with new data.
@@ -341,7 +307,7 @@ For more detailed information about the exact flow, please refer to the [fully d
 #### Video page
 On this page, users can view a video and accompanying information related to a specific sign.
 
-<img src="Media/Video_page_sketch.png" alt="Video page sketch" width="500"/>
+![Video page sketch](Media/Video_page_sketch.png)
 
 0. A back button that returns the user to the list page when clicked
 0. The video player that displays the video of the sign
@@ -351,7 +317,7 @@ On this page, users can view a video and accompanying information related to a s
 This component shows the video player with its UI elements.
 It is designed as a separate component from the video page to allow its usage in other parts of the app.
 
-<img src="./Media/Video_player_sketch.png" alt="Video player sketch" width="500"/>
+![Video player sketch](./Media/Video_player_sketch.png)
 
 0. A Play/Pause button that starts or stops the video from playing.
 0. A Slow Motion button that decreases the video speed.
@@ -372,10 +338,110 @@ In the next section, the components will be described in more detail, including 
 The [API endpoints documentation](api.md) provides a comprehensive list of all the possible requests for Signbank and the Sign app back-end.
 It specifies the type of requests you can make, the data that the request expects, and the data that the request will return.
 
+## Code
+
+In this section, important parts of the code will be highlighted.
+The code will be split into two parts: that from Flutter and Django.
+Both parts will have their respective class diagrams.
+The purpose of these diagrams is to show an overview of the code structure in concrete classes.
+They will also explain important functions and attributes in more detail after the class diagram.
+
+For clarity's sake, the class diagrams omit functions and attributes that do not add value to understanding the code base, such as getter, setter, and other methods.
+
+
 ### Flutter
+In the class diagram for the Flutter code, some class associations or inheritance are left out to remove clutter.
+For example, the view classes inherit from the Dart **"StatefulWidget"** class.
+A **"StatefulWidget"** class is accompanied by a private **"State"** class, as is the norm in Flutter.
+All of these things are left out to make the diagram more readable and are represented by a single view class.
+
+It is recommended that if you are not familiar with the **"StatefulWidget"** and **"StatelessWidget"** classes from Flutter, you read [their documentation](https://docs.flutter.dev/development/ui/interactive#stateful-and-stateless-widgets) first to get a basic understanding of the framework
+
+``` mermaid
+classDiagram
+
+  Sign "*" <-- SignListController
+  Controller <|-- SignListController
+  Controller <|-- PropertyListController
+  SignListController <-- SearchSignListView
+  PropertyListController <-- SearchPropertyListView
+
+  class Sign{
+    +String name
+    +String videoUrl
+    +String imageUrl
+    +fromJson(Map<String, dynamic> json) Sign
+  }
+
+  class Controller{
+    #getRequest(String url, Function formJsonFunction) Future~T?~
+    #postRequest(String url, dynamic requestBody, Map~String, String~ requestHeaders, Function formJsonFunction) Future~T?~
+    -parseResponse(http.response, Function fromJsonFunction) T?
+  }
+
+  class SignListController{
+    -Function callback
+    +fetchSigns(String searchTerm, List~int~ singIds) void
+  }
+
+  class PropertyListController{
+    -String propertyType
+    -List~String~ properties
+    -Function callback
+    -List~int~ chosenProperties
+    +fetchProperties() void
+    +addChosenProperty(int index) void
+  }
+
+  class SearchSignListView{
+    -String searchTerm
+    -List~int~ signIds
+    +callback() void
+  }
+
+  class SearchPropertyListView{
+    +callback(value) void
+  }
+
+```
 
 #### View
+As mentioned previously, it is recommended that you examine the documentation for the StatelessWidget and StatefulWidget classes in Flutter before reviewing the code, to gain a basic understanding of the framework.
+The view classes inherit from a widget class, which means that they override a build method to display the user interface.
+For more details on these methods, please look at their documentation.
+
+##### Callback method
+A view that uses a controller should implement a callback method.
+The purpose of this method is to update the UI when the controller loads or changes data.
+The simplest version of this function is to call **setState** in the callback function or pass the **setState** function to the controller.
+The **setState** function reloads the UI and shows the updated data.
+Read the Flutter class documentation [here](https://api.flutter.dev/flutter/widgets/State/setState.html) for more information.
+
+#### Controller
+##### Base controller
+
+#### Model
+The model is a simple class object that represents a domain or a data request structure.
+In most cases, it is recommended to create a **"fromJson"** constructor or a **"toJson"** method that allows for serialization of the object using the **"jsonDecode"** and **"jsonEncode"** methods.
+Of course, if there is no need to serialize the object, then it should not implement these methods.
+
+The model is a simple class object that represents a domain or a data request structure.
+In most cases it is recommened to create fromJson conrstuctor or toJson method which allows for serialzation of the object, with jsonDecode and jsonEndocde methods.
+Of course if there is no need to serialize the object that it should not implement these methods.
 
 ### Django
 
+``` mermaid
+classDiagram
+Graph <-- dictionaryView
+
+class dictionaryView{
+  + getProperties()
+}
+
+class Graph{
+  + createGraphFromFile(Path filePath) void
+}
+
+```
 #### Graph
