@@ -26,7 +26,7 @@ The high-level use cases will be described in more detail in the next section.
 The stakeholders for this project are the developers at [Humanities lab](https://www.ru.nl/facultyofarts/research/humanities-lab/) and [Onno Crasborn](https://github.com/ocrasborn).
 The primary and currently only relevant actor for the functional requirements is the user.
 
-### High-level Use Cases 
+### High-level Use Case diagram 
 
 In the diagram below show the main functional components of the application. 
 
