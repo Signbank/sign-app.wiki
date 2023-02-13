@@ -365,15 +365,20 @@ classDiagram
   Controller <|-- PropertyListController
   SignListController <-- SearchSignListView
   PropertyListController <-- SearchPropertyListView
+  SearchSignListView <-- HomePage 
+  SearchPropertyListView <-- HomePage 
+  SearchSignListView <-- SearchPropertyListView 
 
   class Sign{
     +String name
     +String videoUrl
     +String imageUrl
-    +fromJson(Map<String, dynamic> json) Sign
+    +fromJson(Map~String, dynamic~ json) Sign
+    +listFromJson(List~dynamic~ json) List~Sign~
   }
 
   class Controller{
+    <<Abstract>>
     #getRequest(String url, Function formJsonFunction) Future~T?~
     #postRequest(String url, dynamic requestBody, Map~String, String~ requestHeaders, Function formJsonFunction) Future~T?~
     -parseResponse(http.response, Function fromJsonFunction) T?
@@ -400,7 +405,7 @@ classDiagram
   }
 
   class SearchPropertyListView{
-    +callback(value) void
+    +callback(dynammic value) void
   }
 
 ```
@@ -408,40 +413,135 @@ classDiagram
 #### View
 As mentioned previously, it is recommended that you examine the documentation for the StatelessWidget and StatefulWidget classes in Flutter before reviewing the code, to gain a basic understanding of the framework.
 The view classes inherit from a widget class, which means that they override a build method to display the user interface.
-For more details on these methods, please look at their documentation.
 
 ##### Callback method
 A view that uses a controller should implement a callback method.
 The purpose of this method is to update the UI when the controller loads or changes data.
 The simplest version of this function is to call **setState** in the callback function or pass the **setState** function to the controller.
 The **setState** function reloads the UI and shows the updated data.
-Read the Flutter class documentation [here](https://api.flutter.dev/flutter/widgets/State/setState.html) for more information.
+Read the Flutter documentation [here](https://api.flutter.dev/flutter/widgets/State/setState.html) for more information.
 
 #### Controller
-##### Base controller
+The controller class is responsible for managing the data in the view.
+It retrieves the data from the server when it is not present.
+Once the data is received from the server, the controller updates the view by calling the callback function that was set in the view, as mentioned above.
+
+##### Abstract Controller
+This class is the base for all controllers.
+It provides methods that child controller classes can use to make HTTP requests to the server.
+By creating a class that handles these requests, it is possible to remove duplicate code and have a consistent structure.
+Another advantage is that it allows for implementing error handling in a singular place.
+
+It is an abstract class, which means specific controller implementations should inherit from it.
+
+All of the methods in this class are generic, which means they can be used with both model objects and primitive types, which makes it more flexible.
+In the next section, we will provide a more detailed explanation of these methods.
+
+###### Request methods
+The GET and POST request methods use the dart HTTP library to make a request.
+These methods require an endpoint URL and a function that can create an instance of type **T** from JSON.
+Depending on the type of request, additional parameters may be required, such as a request body for a POST request.
+
+These methods return a **future** of type **T?**.
+A **Future** is the result of an asynchronous function.
+You can learn more about **futures** and async programming in dart [here](https://dart.dev/codelabs/async-await). 
+When the method completes, it returns an instance of type **T?**. 
+The question mark indicates that the instance is allowed to be **null**. 
+This means that controller implementations should check if the returned data is **null** and handle the situation appropriately.
+When the return value is **null**, it indicates that something went wrong and the base controller should display an error message to the user.
+
+You can specify the type of the method in the same way as you would specify the type of a class instance.
+For example, the following code makes a GET request that returns a list of signs:
+
+```
+returnData = await super.getRequest<List<Sign>>(
+          url: signBankBaseUrl + endpointUrl, 
+          fromJsonFunction: Sign.listFromJson); 
+```
+
+###### Parse response
+The request methods call the **parseResponse** function, which checks if the request was successful. 
+If successful, it attempts to parse the JSON into an object by using **jsonDecode** and the given **fromJson** function.
+
+The reason for providing the **fromJson** function as a parameter is to make the code more flexible.
+This way, you can use a primitive type, an object, or for example list of objects, and you only need to adjust the function accordingly.
+
+If the request or the parsing of an object fails, this function returns **null** and displays an error message to the user.
+
+##### Controller implementation
+Controller implementations such as the **SignListController** and **PropertyListController** inherit from the **Controller** class.
+These classes are specific types of controllers that manage the model and update the view when the data is loaded.
+They also specify which endpoint to call to receive the data.
+
+To retrieve data from the server, these implementations use the request methods provided by the abstract controller class.
 
 #### Model
 The model is a simple class object that represents a domain or a data request structure.
 In most cases, it is recommended to create a **"fromJson"** constructor or a **"toJson"** method that allows for serialization of the object using the **"jsonDecode"** and **"jsonEncode"** methods.
 Of course, if there is no need to serialize the object, then it should not implement these methods.
 
-The model is a simple class object that represents a domain or a data request structure.
-In most cases it is recommened to create fromJson conrstuctor or toJson method which allows for serialzation of the object, with jsonDecode and jsonEndocde methods.
-Of course if there is no need to serialize the object that it should not implement these methods.
-
 ### Django
+In this section, the backend code will be discussed.
+Django also uses a type of MVC for its code structure.
+Because there are multiple [Django applications](https://docs.djangoproject.com/en/4.1/ref/applications/), that means there are also multiple view and model classes, and the code will be separated into these applications.
+Basic Django features like the **urls.py** file will not be discussed here unless they deviate from the norm.
 
+To make creating an API in Django easier the [Django REST framework](https://www.django-rest-framework.org/) is used.
+
+#### Dictionary
 ``` mermaid
 classDiagram
-Graph <-- dictionaryView
+Node "*" <-- Graph
+Graph <-- View
+NodeSerializer <-- View
+View <-- Urls
 
-class dictionaryView{
-  + getProperties()
+class Node{
+  + String identifier
+  + String group
+  + List signIDs
+  + List edges
+  + addEdge(Node newEdge)
 }
 
 class Graph{
+  + getPropertySet(List~int~ listOfNodeIndexes) List~Node~
   + createGraphFromFile(Path filePath) void
 }
 
+class NodeSerializer{
+  + String identifier
+  + String group
+  + List signIDs
+  + create(validatedData) Node
+  + update(instance, validatedData) Node
+}
+
+class View{
+  + searchWithSignProperties(request) Response
+}
+
+class Urls{
+  +List urlPatterns
+}
+
 ```
-#### Graph
+##### Graph
+The **Graph** class is responsible for creating the data structure that holds all sign properties
+For a more complete breakdown of the data structure and an explanation of what it looks like we recommend reading chapter six of the [research paper]().
+Here the actual implementation will be discussed.
+
+The graph is created from a file that holds all the frequency data, [this](https://github.com/Signbank/sign-app/tree/main/data_scripts) script generates that file from the Signbank database and the Dutch corpus frequency file.
+To initialize it the **createGraphFromFile** method has to be called with a path to the correct file.
+
+To get access to the Signbank database and the Dutch corpus data for local testing, please contact the developers from Signbank.
+
+##### View
+The view is responsible for handling the request from the front-end.
+The endpoint URL is set in the URL file, which points to this view and a specific function.
+For all possible requests, please refer to the API documentation.
+
+This view expects an HTTP request type and will return an HTTP response with a list of properties as the body.
+
+##### NodeSerializer
+The **serializers** class is a feature form the Django REST framework and is responsible for being able to serialize the **Node** class.
