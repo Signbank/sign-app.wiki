@@ -89,7 +89,7 @@ If you then choose the first item, the request body would become [2, 0].
 This process can continue until there are no more property types to select.
 When no more items can be selected, the API will return an empty list.
 
-For a more in depth explanation of the underlying structure see the [documentation](index.md#graph) or the [research](https://github.com/TobiasCunnen/RuStage/blob/main/Onderzoek/Onderzoek.pdf).
+For a more in depth explanation of the underlying structure see the [documentation](documentation.md#tree).
 
 Request type: **POST**
 
@@ -108,10 +108,20 @@ $ curl -X POST {sign_app_base_url}/search
 #### Response example
 
 ```
-{
-  "Locatie": 
-  [
-    "Neutrale ruimte", "Variabel"
-  ]
-}
+[
+	{
+		"identifier": "Neutrale ruimte",
+		"sign_ids": [
+			2109
+		]
+	},
+	{
+		"identifier": "Variabel",
+		"sign_ids": [
+			3091,
+			36752,
+			4042
+		]
+	}
+]
 ```

@@ -480,6 +480,10 @@ The model is a simple class object that represents a domain or a data request st
 In most cases, it is recommended to create a **"fromJson"** constructor or a **"toJson"** method that allows for serialization of the object using the **"jsonDecode"** and **"jsonEncode"** methods.
 Of course, if there is no need to serialize the object, then it should not implement these methods.
 
+The model is a simple class object that represents a domain or a data request structure.
+In most cases it is recommended to create **"fromJson"** constructor or **"toJson"** method which allows for serialization of the object, with **"jsonDecode"** and **"jsonEndocde"** methods.
+Of course if there is no need to serialize the object that it should not implement these methods.
+
 ### Django
 In this section, the backend code will be discussed.
 Django also uses a type of MVC for its code structure.
@@ -491,8 +495,8 @@ To make creating an API in Django easier the [Django REST framework](https://www
 #### Dictionary
 ``` mermaid
 classDiagram
-Node "*" <-- Graph
-Graph <-- View
+Node "*" <-- Tree
+Tree <-- View
 NodeSerializer <-- View
 View <-- Urls
 
@@ -504,9 +508,9 @@ class Node{
   + addEdge(Node newEdge)
 }
 
-class Graph{
-  + getPropertySet(List~int~ listOfNodeIndexes) List~Node~
-  + createGraphFromFile(Path filePath) void
+class Tree{
+  + createFromFile(Path filePath) void
+  + getNextNodeListForUser(List~int~ indexList) List~Node~
 }
 
 class NodeSerializer{
@@ -526,13 +530,14 @@ class Urls{
 }
 
 ```
-##### Graph
-The **Graph** class is responsible for creating the data structure that holds all sign properties
+
+##### Tree
+The **Tree** class is responsible for creating the data structure that holds all sign properties
 For a more complete breakdown of the data structure and an explanation of what it looks like we recommend reading chapter six of the [research paper]().
 Here the actual implementation will be discussed.
 
-The graph is created from a file that holds all the frequency data, [this](https://github.com/Signbank/sign-app/tree/main/data_scripts) script generates that file from the Signbank database and the Dutch corpus frequency file.
-To initialize it the **createGraphFromFile** method has to be called with a path to the correct file.
+The tree is created from a file that holds all the frequency data, [this](https://github.com/Signbank/sign-app/tree/main/data_scripts) script generates that file from the Signbank database and the Dutch corpus frequency file.
+To initialize it the **createFromFile** method has to be called with a path to the correct file.
 
 To get access to the Signbank database and the Dutch corpus data for local testing, please contact the developers from Signbank.
 
